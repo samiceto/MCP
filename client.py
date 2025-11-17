@@ -136,6 +136,20 @@ class McpClient:
     async def root_list(self):
         return (await self._sess.send_roots_list_changed())
 
+    async def list_resources(self):
+        assert self._sess,"session not available"
+        return await self._sess.list_resources()
+
+    async def read_docs(self,uri):
+        assert self._sess,"session not available"
+        document = await self._sess.read_resource(uri)
+        return document
+
+    async def list_resource_temp(self):
+        assert self._sess,"session not avaiable"
+        temp = await self._sess.list_resource_templates()
+        return temp
+
 async def main():
     async with McpClient("http://localhost:8000/mcp") as client:
         # tools = await client.list_tools()
@@ -144,6 +158,16 @@ async def main():
         root = await client.root_list()
         print(root)
 
-        cal_tool=await client.call_tools(tool_name="read_doc",arguments={"doc_id":"1"})
-        print(cal_tool)
+        # cal_tool=await client.call_tools(tool_name="read_doc",arguments={"doc_id":"1"})
+        # print(cal_tool)
+        resourses = await client.list_resources()
+        print(resourses.resources[0].uri)
+       
+        temp = await client.list_resource_temp()
+        intro = temp.resourceTemplates[0].uriTemplate.replace("{document}","intro")
+        # print(intro)
+        document = await client.read_docs(intro)
+        print("docs",document.contents[0].text)
+
+        
 asyncio.run(main())
