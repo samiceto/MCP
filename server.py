@@ -64,5 +64,9 @@ def read_docs(document):
     else:
         raise mcp.ResourceNotFound("document not availabe")
 
+@mcp.prompt()
+def greeting(name:str):
+    return f"hello{name}"
+
 
 my_app=mcp.streamable_http_app()

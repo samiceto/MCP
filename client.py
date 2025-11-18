@@ -150,6 +150,16 @@ class McpClient:
         temp = await self._sess.list_resource_templates()
         return temp
 
+    async def list_prompt(self):
+        assert self._sess,"sess not avaiable"
+        prompt = await self._sess.list_prompts()
+        return prompt
+
+    async def call_prompt(self,name,arg):
+        assert self._sess,"sesion not available"
+        call_prmpt = await self._sess.get_prompt(name,arguments={"name":arg})
+        return call_prmpt
+
 async def main():
     async with McpClient("http://localhost:8000/mcp") as client:
         # tools = await client.list_tools()
@@ -168,6 +178,11 @@ async def main():
         # print(intro)
         document = await client.read_docs(intro)
         print("docs",document.contents[0].text)
+        prompt = await client.list_prompt()
+        print("prompts",prompt)
+
+        get_prompt=await client.call_prompt("greeting","ali")
+        print("call_prompt",get_prompt)
 
         
 asyncio.run(main())
