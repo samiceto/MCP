@@ -159,6 +159,8 @@ class McpClient:
         assert self._sess,"sesion not available"
         call_prmpt = await self._sess.get_prompt(name,arguments={"name":arg})
         return call_prmpt
+    async def intialize_session(self):
+        return await self._sess.initialize()
 
 async def main():
     async with McpClient("http://localhost:8000/mcp") as client:
@@ -183,6 +185,9 @@ async def main():
 
         get_prompt=await client.call_prompt("greeting","ali")
         print("call_prompt",get_prompt)
+
+        initialization = await client.intialize_session()
+        print("initialize-session",initialization)
 
         
 asyncio.run(main())
